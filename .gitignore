@@ -1,0 +1,8 @@
+# Fajlovi klijenta ne idu u repo: repo je javan.
+klijent_paket/
+podaci/
+*.csv
+*.jsonl
+*.parquet
+
+.DS_Store
