@@ -4,7 +4,30 @@
 
 ## Put podataka
 
-> Crtež od fajla do izveštaja: koji fajlovi stižu, u koju tabelu ide svaki, šta nastaje iz čega. Ima isti broj zadataka kao job. (Čas 40, dopuna do Časa 44)
+Podatke prvo ucitavamo iz volume-a u raw sloj.
+U refined sloju ih cistimo i standardizujemo, a u
+modeled sloju analiziramo prodaju i promene cena.
+
+flowchart TD
+
+    A[Porudzbine JSON] --> B[raw.porudzbine]
+    C[Proizvodi CSV] --> D[raw.proizvodi]
+    E[Reklamacije JSONL] --> F[raw.reklamacije]
+    G[Dostave CSV] --> H[raw.dostave]
+
+    B --> I[refined.porudzbine]
+    B --> J[refined.stavke_porudzbina]
+    D --> K[refined.proizvodi]
+
+    I --> L[modeled.prodaja_proizvoda_po_danu]
+    J --> L
+    K --> L
+
+    L --> M[modeled.promene_cena]
+    M --> N[Dashboard]
+
+
+Reklamacije i dostave za sada ostaju u raw sloju, jer nisu direktno potrebne za analizu promena cena. 
 
 ## Šta stiže kada
 
